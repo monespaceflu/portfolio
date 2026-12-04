@@ -12,7 +12,22 @@
 .hero{display:grid;grid-template-columns:1.5fr .8fr;gap:18px}.hero-main,.hero-side,.panel,.card,.project{background:linear-gradient(145deg,#14213aee,#10192aee);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 55px #0004}.hero-main{padding:38px;position:relative;overflow:hidden}.hero-main:after{content:"";position:absolute;width:320px;height:320px;border:1px solid #6485a533;border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 36px #6485a510,0 0 0 76px #6485a508}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;letter-spacing:-.05em;margin:14px 0}.hero h1 span{color:#8ee5f0}.hero p{max-width:730px;color:#b6c5da;margin:0;font-size:16px}.hero-side{padding:26px;display:flex;flex-direction:column;justify-content:space-between}.side-title{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.stat strong{font-size:32px;display:block;line-height:1.2}.stat span{font-size:11px;color:var(--muted)}.note{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}nav a,.filter{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:#bdcce2;font-size:12px;background:#111c30;cursor:pointer}nav a:hover,.filter:hover,.filter.active{background:#1b3450;text-decoration:none;border-color:var(--cyan);color:#efffff}
 .section{margin-top:38px;scroll-margin-top:20px}.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 2px 15px}.heading h2{font-size:22px;letter-spacing:-.025em;margin:0}.heading p{margin:3px 0 0;color:var(--muted);font-size:12px}.subtle{color:var(--muted);font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:20px;min-height:190px;transition:.2s}.card:hover,.project:hover{transform:translateY(-3px);border-color:#56799e}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:20px;min-height:190px;transition:.2s}.card:hover,.project:hover{transform:translateY(-3px);border-color:#56799e}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.cert-domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cert-domain{background:linear-gradient(145deg,#1a2a41,#142136);border:1px solid #405b7a;border-radius:17px;padding:18px;min-width:0}
+.cert-domain-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #405875}
+.cert-domain-icon{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#263f5e;border:1px solid #526f8d;display:grid;place-items:center;font-size:20px}
+.cert-domain-head h3{margin:0;color:#f2f7ff;font-size:16px}
+.cert-domain-head p{margin:3px 0 0;color:#aebdd2;font-size:12px}
+.cert-provider-block{margin-top:12px;padding:12px;background:#101c2e;border:1px solid #314965;border-radius:12px}
+.cert-provider-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.cert-provider-head strong{font-size:13px;letter-spacing:.04em;color:#8ce7f0}
+.cert-provider-head span{font-size:10px;color:#b8cce5;background:#233751;border:1px solid #405875;border-radius:20px;padding:4px 8px}
+.cert-course{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 10px;margin-top:6px;background:#1a2b42;border:1px solid #334d6b;border-radius:8px}
+.cert-course strong{font-size:12px;line-height:1.45;font-weight:600;color:#f0f5fc}
+.cert-course time{font-size:10px;line-height:1.5;color:#9eb4cc;text-align:right;white-space:nowrap;flex-shrink:0}
+@media(max-width:800px){.cert-domain-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.cert-course{display:block}.cert-course time{display:block;text-align:left;margin-top:4px;white-space:normal}}
+.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .cert-card{min-height:0}
 .cert-card h3{margin-bottom:15px}
 .cert-provider{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 5px;padding-top:10px;border-top:1px solid #405875}
@@ -193,56 +208,49 @@ footer{color:#bac7d8}
 
 
 <section class="section" id="certifications">
-<div class="heading"><div><h2>Formations & certifications</h2><p>Parcours techniques regroupés par domaine, avec une séparation claire entre organismes et intitulés obtenus.</p></div></div>
-<div class="grid cert-grid">
-  <div class="card cert-card">
-    <div class="card-top"><div class="ico">🛡️</div><span class="pill">Cybersécurité</span></div>
-    <h3>Pentest & sécurité offensive</h3>
-    <div class="cert-provider"><span class="provider-name">HS2</span><span class="provider-kind">Certification / examen</span></div>
-    <div class="cert-entry"><strong>PENTEST1 – Tests d’intrusion</strong><span>Janvier 2025</span></div>
-    <div class="cert-provider"><span class="provider-name">TryHackMe</span><span class="provider-kind">Certificats de parcours</span></div>
-    <div class="cert-entry"><strong>Introduction to Cyber Security</strong><span>Juin 2024</span></div>
-    <div class="cert-entry"><strong>Jr Penetration Tester</strong><span>Juillet 2024</span></div>
-    <div class="cert-entry"><strong>Web Fundamentals</strong><span>Janvier 2025</span></div>
+<div class="heading"><div><h2>Formations & certifications</h2><p>Chaque organisme et chaque formation sont présentés séparément pour identifier immédiatement le parcours suivi.</p></div></div>
+<div class="cert-domain-grid">
+<section class="cert-domain">
+  <header class="cert-domain-head"><span class="cert-domain-icon">🛡️</span><div><h3>Cybersécurité</h3><p>Pentest & sécurité offensive</p></div></header>
+  <div class="cert-provider-block"><div class="cert-provider-head"><strong>HS2</strong><span>Certification</span></div><article class="cert-course"><strong>PENTEST1 – Tests d’intrusion</strong><time>Janvier 2025</time></article></div>
+  <div class="cert-provider-block"><div class="cert-provider-head"><strong>TryHackMe</strong><span>Certificats de parcours</span></div>
+    <article class="cert-course"><strong>Introduction to Cyber Security</strong><time>Juin 2024</time></article>
+    <article class="cert-course"><strong>Jr Penetration Tester</strong><time>Juillet 2024</time></article>
+    <article class="cert-course"><strong>Web Fundamentals</strong><time>Janvier 2025</time></article>
   </div>
-  <div class="card cert-card">
-    <div class="card-top"><div class="ico">🖥️</div><span class="pill">Systèmes & infrastructures</span></div>
-    <h3>Administration systèmes</h3>
-    <div class="cert-provider"><span class="provider-name">M2I</span><span class="provider-kind">Formation</span></div>
-    <div class="cert-entry"><strong>Linux Administration</strong><span>Mars 2026</span></div>
-    <div class="cert-provider"><span class="provider-name">Alphorm</span><span class="provider-kind">Attestations de formation</span></div>
-    <div class="cert-entry"><strong>Windows Server 2016 – Installation et configuration</strong><span>Août 2020</span></div>
-    <div class="cert-entry"><strong>Windows Admin Center – Mise en œuvre</strong><span>Mai 2022</span></div>
-    <div class="cert-entry"><strong>Active Directory 2019 – Configuration et bonnes pratiques</strong><span>Novembre 2021</span></div>
-    <div class="cert-entry"><strong>Windows ICD Imaging Configuration Designer</strong><span>Février 2022</span></div>
+</section>
+<section class="cert-domain">
+  <header class="cert-domain-head"><span class="cert-domain-icon">🖥️</span><div><h3>Systèmes & infrastructures</h3><p>Administration des environnements</p></div></header>
+  <div class="cert-provider-block"><div class="cert-provider-head"><strong>M2I</strong><span>Formation</span></div><article class="cert-course"><strong>Linux Administration</strong><time>Mars 2026</time></article></div>
+  <div class="cert-provider-block"><div class="cert-provider-head"><strong>Alphorm</strong><span>Attestations de formation</span></div>
+    <article class="cert-course"><strong>Windows Server 2016 – Installation et configuration</strong><time>Août 2020</time></article>
+    <article class="cert-course"><strong>Windows Admin Center – Mise en œuvre</strong><time>Mai 2022</time></article>
+    <article class="cert-course"><strong>Active Directory 2019 – Configuration et bonnes pratiques</strong><time>Novembre 2021</time></article>
+    <article class="cert-course"><strong>Windows ICD Imaging Configuration Designer</strong><time>Février 2022</time></article>
   </div>
-  <div class="card cert-card">
-    <div class="card-top"><div class="ico">☁️</div><span class="pill">Virtualisation</span></div>
-    <h3>Hyperviseurs & environnements virtuels</h3>
-    <div class="cert-provider"><span class="provider-name">Alphorm</span><span class="provider-kind">Attestation de formation</span></div>
-    <div class="cert-entry"><strong>Hyper-V 2016 – Acquérir les fondamentaux</strong><span>Juin 2020</span></div>
+</section>
+<section class="cert-domain">
+  <header class="cert-domain-head"><span class="cert-domain-icon">☁️</span><div><h3>Virtualisation</h3><p>Hyperviseurs & environnements virtuels</p></div></header>
+  <div class="cert-provider-block"><div class="cert-provider-head"><strong>Alphorm</strong><span>Attestation de formation</span></div><article class="cert-course"><strong>Hyper-V 2016 – Acquérir les fondamentaux</strong><time>Juin 2020</time></article></div>
+</section>
+<section class="cert-domain">
+  <header class="cert-domain-head"><span class="cert-domain-icon">⌨️</span><div><h3>Développement & automatisation</h3><p>Scripting, programmation et web</p></div></header>
+  <div class="cert-provider-block"><div class="cert-provider-head"><strong>Alphorm</strong><span>Attestations de formation</span></div>
+    <article class="cert-course"><strong>PowerShell – Niveau avancé</strong><time>Janvier 2021</time></article>
+    <article class="cert-course"><strong>PowerShell – Perfectionnement</strong><time>Octobre 2021</time></article>
+    <article class="cert-course"><strong>Python – Les fondamentaux</strong><time>Novembre 2023</time></article>
+    <article class="cert-course"><strong>Python – Fonctions, modularité et environnements virtuels</strong><time>Décembre 2023</time></article>
+    <article class="cert-course"><strong>Python – Persistance des données</strong><time>Janvier 2024</time></article>
+    <article class="cert-course"><strong>Python – Programmation orientée objet</strong><time>Janvier 2024</time></article>
+    <article class="cert-course"><strong>Python – Interface graphique Tkinter</strong><time>Mai 2024</time></article>
+    <article class="cert-course"><strong>HTML et CSS avancé</strong><time>Octobre 2022</time></article>
   </div>
-  <div class="card cert-card">
-    <div class="card-top"><div class="ico">⌨️</div><span class="pill">Développement & automatisation</span></div>
-    <h3>PowerShell, Python & web</h3>
-    <div class="cert-provider"><span class="provider-name">Alphorm</span><span class="provider-kind">Attestations de formation</span></div>
-    <div class="cert-entry"><strong>PowerShell – Niveau avancé</strong><span>Janvier 2021</span></div>
-    <div class="cert-entry"><strong>PowerShell – Perfectionnement</strong><span>Octobre 2021</span></div>
-    <div class="cert-entry"><strong>Python – Les fondamentaux</strong><span>Novembre 2023</span></div>
-    <div class="cert-entry"><strong>Python – Fonctions, modularité et environnements virtuels</strong><span>Décembre 2023</span></div>
-    <div class="cert-entry"><strong>Python – Persistance des données</strong><span>Janvier 2024</span></div>
-    <div class="cert-entry"><strong>Python – Programmation orientée objet</strong><span>Janvier 2024</span></div>
-    <div class="cert-entry"><strong>Python – Interface graphique Tkinter</strong><span>Mai 2024</span></div>
-    <div class="cert-entry"><strong>HTML et CSS avancé</strong><span>Octobre 2022</span></div>
-  </div>
-  <div class="card cert-card">
-    <div class="card-top"><div class="ico">🧪</div><span class="pill">Autres formations techniques</span></div>
-    <h3>Outils & réseaux</h3>
-    <div class="cert-provider"><span class="provider-name">Alphorm</span><span class="provider-kind">Attestation</span></div>
-    <div class="cert-entry"><strong>hack5 – USB Rubber Ducky</strong><span>Attestation référencée sur le profil</span></div>
-    <div class="cert-provider"><span class="provider-name">Cisco</span><span class="provider-kind">Formation / module</span></div>
-    <div class="cert-entry"><strong>CCNA1 – Module 1</strong><span>Janvier 2011</span></div>
-  </div>
+</section>
+<section class="cert-domain">
+  <header class="cert-domain-head"><span class="cert-domain-icon">🧪</span><div><h3>Outils & réseaux</h3><p>Autres formations techniques</p></div></header>
+  <div class="cert-provider-block"><div class="cert-provider-head"><strong>Alphorm</strong><span>Attestation</span></div><article class="cert-course"><strong>USB Rubber Ducky</strong><time>Attestation référencée sur le profil</time></article></div>
+  <div class="cert-provider-block"><div class="cert-provider-head"><strong>Cisco</strong><span>Formation / module</span></div><article class="cert-course"><strong>CCNA1 – Module 1</strong><time>Janvier 2011</time></article></div>
+</section>
 </div>
 </section>
 
