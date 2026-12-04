@@ -247,6 +247,27 @@ header,main#contenu,footer{width:100%;max-width:100%;box-sizing:border-box}
 @media(max-width:600px){
   .wrap{width:100%!important;padding:14px 12px 40px!important}
 }
+
+/* Disposition en colonnes équilibrées pour éviter les grands blancs entre fiches */
+.project-list{
+  display:block!important;
+  column-count:2;
+  column-gap:16px;
+  column-fill:balance;
+}
+.project-list>.project{
+  display:inline-block;
+  width:100%;
+  margin:0 0 16px;
+  vertical-align:top;
+  break-inside:avoid;
+  page-break-inside:avoid;
+}
+.project-list>.project[hidden]{display:none!important}
+@media(max-width:900px){
+  .project-list{column-count:1}
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#contenu">Aller au contenu</a><div class="wrap">
