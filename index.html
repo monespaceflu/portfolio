@@ -56,9 +56,14 @@ nav a:hover,.filter:hover,.filter.active{background:#263d58;border-color:#9be5f0
 .metric span{display:block;color:#c5d1e0;font-size:12px;margin-top:6px;line-height:1.4}
 .cyber-note{margin-top:15px}
 .team-results{margin-top:16px}
+.result-block{margin-top:18px;padding-top:16px;border-top:1px solid #536781}
+.result-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.result-heading strong{font-size:14px;color:#f7faff}
+.result-heading span{font-size:11px;color:#c5d1e0;text-align:right}
 .results-links{margin-top:12px}
 .results-links a{display:inline-flex;align-items:center;text-decoration:none}
 .results-links a:hover{text-decoration:underline;border-color:var(--cyan);color:#fff}
+@media(max-width:620px){.result-heading{align-items:flex-start;flex-direction:column}.result-heading span{text-align:left}}
 :focus-visible{outline:3px solid #ffd36e!important;outline-offset:3px!important}
 button:focus-visible,a:focus-visible{border-radius:8px}
 .high-contrast{--bg:#000;--panel:#080808;--panel2:#111;--line:#fff;--txt:#fff;--muted:#fff;background:#000}
@@ -181,11 +186,29 @@ footer{color:#bac7d8}
 <article class="cyber-card"><div class="cyber-card-head"><div><span class="eyebrow">Plateforme de challenges</span><h3>Root-Me</h3></div><span class="platform-mark" aria-hidden="true">RM</span></div><div class="metric-grid"><div class="metric"><strong>28 772</strong><span>Classement affiché</span></div><div class="metric"><strong>610</strong><span>Points</span></div><div class="metric"><strong>49</strong><span>Challenges validés</span></div><div class="metric"><strong>0</strong><span>Commissions</span></div></div></article>
 </div>
 <article class="cyber-card team-results">
-  <div class="cyber-card-head"><div><span class="eyebrow">Compétitions collectives</span><h3>Participation à des CTF et challenges OSINT en équipe</h3></div><span class="platform-mark" aria-hidden="true">CTF</span></div>
-  <p class="project-summary">Participation à des événements de cybersécurité et à des exercices OSINT en équipe. Les résultats sont consultables directement sur les classements publics, sans afficher de pseudonyme ni de nom d’équipe sur ce portfolio.</p>
-  <div class="tags results-links">
-    <a class="tag" href="https://ctftime.org/event/2576/" target="_blank" rel="noopener noreferrer">Classement CTFtime · Srdnlen CTF 2025 Quals ↗</a>
-    <a class="tag" href="https://www.osint4fun.eu/gnosint/20250131080000" target="_blank" rel="noopener noreferrer">Classement OSINT4Fun · 31 janvier 2025 ↗</a>
+  <div class="cyber-card-head"><div><span class="eyebrow">Compétitions collectives</span><h3>Résultats en CTF et challenges OSINT</h3></div><span class="platform-mark" aria-hidden="true">CTF</span></div>
+  <p class="project-summary">Participation à des événements de cybersécurité et à des exercices OSINT en équipe. Les résultats sont présentés ici sans pseudonyme ni nom d’équipe.</p>
+  <div class="result-block">
+    <div class="result-heading"><strong>Srdnlen CTF 2025 Quals</strong><span>Classement CTFtime</span></div>
+    <div class="metric-grid">
+      <div class="metric"><strong>150e</strong><span>Place sur 847 équipes</span></div>
+      <div class="metric"><strong>160</strong><span>Points CTF</span></div>
+      <div class="metric"><strong>1,291</strong><span>Points de rating CTFtime</span></div>
+    </div>
+    <div class="tags results-links">
+      <a class="tag" href="https://ctftime.org/team/369117" target="_blank" rel="noopener noreferrer">Fiche de l’équipe sur CTFtime ↗</a>
+      <a class="tag" href="https://ctftime.org/event/2576/" target="_blank" rel="noopener noreferrer">Classement de l’événement ↗</a>
+    </div>
+  </div>
+  <div class="result-block">
+    <div class="result-heading"><strong>Challenge OSINT4Fun</strong><span>Classement collectif affiché · 31 janvier 2025</span></div>
+    <div class="metric-grid">
+      <div class="metric"><strong>14e</strong><span>Position affichée</span></div>
+      <div class="metric"><strong>43</strong><span>Points</span></div>
+    </div>
+    <div class="tags results-links">
+      <a class="tag" href="https://www.osint4fun.eu/gnosint/20250131080000" target="_blank" rel="noopener noreferrer">Consulter le classement OSINT4Fun ↗</a>
+    </div>
   </div>
 </article>
 <div class="callout cyber-note"><strong>Approche :</strong> apprentissage par la pratique, résolution de challenges techniques, analyse de protocoles et exercices en environnements dédiés. Ces indicateurs décrivent une activité sur des plateformes d’entraînement ; ils ne constituent pas des certifications professionnelles.</div>
