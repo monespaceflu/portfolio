@@ -185,6 +185,34 @@ header,main,footer{width:100%;max-width:none}
   .wrap{padding:14px 12px 40px}
   .grid,.skill-grid,.cert-grid,.project-meta{grid-template-columns:1fr}
 }
+
+/* Largeur réellement exploitable sur écran large */
+html,body{min-width:320px;width:100%;margin:0}
+body{overflow-x:hidden}
+.wrap{display:block;width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;padding-left:clamp(20px,3vw,56px)!important;padding-right:clamp(20px,3vw,56px)!important}
+header,main#contenu,footer{width:100%;max-width:none}
+.hero{grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr)}
+.section{width:100%;max-width:none}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skill-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.project-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.project{min-width:0}
+.card,.project,.cert-domain,.cert-card,.cyber-card{cursor:zoom-in;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.card:hover,.project:hover,.cert-domain:hover,.cert-card:hover,.cyber-card:hover{border-color:var(--cyan);box-shadow:0 12px 32px #0005}
+.zoom-hint{display:block;margin-top:12px;color:#8ce8ef;font-size:11px;opacity:.8}
+.zoom-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,42px);background:#030914d9;backdrop-filter:blur(8px)}
+.zoom-overlay.open{display:flex}
+.zoom-dialog{position:relative;width:min(1100px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#1b2c45,#101b2c);border:1px solid #83a4c7;border-radius:20px;box-shadow:0 28px 90px #000b;padding:clamp(22px,3vw,42px);color:var(--txt)}
+.zoom-dialog h2{font-size:clamp(22px,3vw,34px);line-height:1.2;margin:0 52px 22px 0;color:#fff}
+.zoom-dialog p,.zoom-dialog li,.zoom-dialog .node,.zoom-dialog .metric{font-size:16px;line-height:1.75}
+.zoom-dialog .tags{margin-top:18px}
+.zoom-close{position:sticky;float:right;top:0;margin:-8px -8px 8px 12px;width:42px;height:42px;border-radius:12px;border:1px solid #829bb8;background:#253c59;color:#fff;font-size:25px;cursor:pointer;z-index:2}
+.zoom-close:hover{background:#365578}
+.zoom-dialog .project,.zoom-dialog .card,.zoom-dialog .cert-domain,.zoom-dialog .cert-card,.zoom-dialog .cyber-card{cursor:default;box-shadow:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr)}.project-list{grid-template-columns:1fr}}
+@media(max-width:800px){.wrap{padding-left:16px!important;padding-right:16px!important}.hero{grid-template-columns:1fr}.cert-grid,.cyber-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{padding:14px 12px 40px!important}.grid,.skill-grid,.cert-grid,.project-list,.project-meta{grid-template-columns:1fr}.zoom-overlay{padding:8px}.zoom-dialog{width:100%;max-height:96vh;padding:20px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.card,.project,.cert-domain,.cert-card,.cyber-card{transition:none}}
 </style>
 </head>
 <body><a class="skip-link" href="#contenu">Aller au contenu</a><div class="wrap">
@@ -440,4 +468,36 @@ document.querySelectorAll(".filter").forEach(b=>{b.setAttribute("aria-pressed",b
 document.querySelectorAll('nav a[href^="#"]').forEach(link=>{link.addEventListener("click",event=>{const target=document.getElementById(link.getAttribute("href").slice(1));if(!target)return;event.preventDefault();target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});if(location.hash!==link.getAttribute("href"))history.pushState(null,"",link.getAttribute("href"));document.querySelectorAll("nav a").forEach(a=>a.removeAttribute("aria-current"));link.setAttribute("aria-current","location")})});
 const contrastToggle=document.getElementById("contrastToggle");contrastToggle.addEventListener("click",()=>{const enabled=document.body.classList.toggle("high-contrast");contrastToggle.setAttribute("aria-pressed",String(enabled));contrastToggle.textContent=enabled?"Contraste standard":"Contraste renforcé";contrastToggle.setAttribute("aria-label",enabled?"Revenir au contraste standard":"Activer le contraste renforcé")});
 
+
+/* Agrandissement des fiches au clic */
+const zoomTargets='.card,.project,.cert-domain,.cert-card,.cyber-card';
+const zoomOverlay=document.createElement('div');
+zoomOverlay.className='zoom-overlay';
+zoomOverlay.setAttribute('role','presentation');
+zoomOverlay.innerHTML='<div class="zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><button class="zoom-close" type="button" aria-label="Fermer">×</button><div class="zoom-content"></div></div>';
+document.body.appendChild(zoomOverlay);
+const zoomDialog=zoomOverlay.querySelector('.zoom-dialog');
+const zoomContent=zoomOverlay.querySelector('.zoom-content');
+const zoomClose=zoomOverlay.querySelector('.zoom-close');
+let previousFocus=null;
+function closeZoom(){zoomOverlay.classList.remove('open');document.body.style.overflow='';zoomContent.innerHTML='';if(previousFocus)previousFocus.focus()}
+function openZoom(card){
+ previousFocus=card;
+ const copy=card.cloneNode(true);
+ copy.querySelectorAll('button').forEach(el=>el.remove());
+ const heading=copy.querySelector('h2,h3,h4');
+ const title=heading?heading.textContent.trim():'Détail';
+ const titleNode=document.createElement('h2');titleNode.id='zoomTitle';titleNode.textContent=title;
+ zoomContent.innerHTML='';zoomContent.appendChild(titleNode);zoomContent.appendChild(copy);
+ zoomOverlay.classList.add('open');document.body.style.overflow='hidden';zoomClose.focus();
+}
+document.querySelectorAll(zoomTargets).forEach(card=>{
+ if(card.closest('.zoom-overlay'))return;
+ card.setAttribute('tabindex','0');card.setAttribute('role','button');card.setAttribute('aria-haspopup','dialog');
+ card.addEventListener('click',event=>{if(event.target.closest('a,button,input,select,textarea'))return;openZoom(card)});
+ card.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target===card){event.preventDefault();openZoom(card)}});
+});
+zoomClose.addEventListener('click',closeZoom);
+zoomOverlay.addEventListener('click',event=>{if(event.target===zoomOverlay)closeZoom()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&zoomOverlay.classList.contains('open'))closeZoom()});
 </script></body></html>
