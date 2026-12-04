@@ -20,23 +20,68 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}nav a,.filter{padding:8px 
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#7386a3;font-size:11px}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.skill-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}}
 @media(max-width:620px){.wrap{padding:18px 14px 45px}.grid,.skill-grid{grid-template-columns:1fr}.hero-main{padding:27px 22px}.heading{align-items:start;flex-direction:column}header{margin-bottom:24px}.top{display:none}footer{flex-direction:column}.project-head{flex-direction:column}.project-meta{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+
+/* Refonte visuelle : thème sombre conservé, hiérarchie plus douce et accessibilité renforcée */
+:root{--bg:#0b1220;--panel:#141f32;--panel2:#1a2940;--line:#3a4b64;--txt:#f4f7fc;--muted:#c0ccdc;--cyan:#73d7e8;--blue:#9ab8ff;--violet:#c3b4ff;--green:#9ad9bd;--amber:#f2ce86}
+body{background:radial-gradient(ellipse at 10% 0%,#1b3150 0,transparent 34%),var(--bg);font-size:16px;line-height:1.68}
+.wrap{max-width:1360px;padding-top:24px}
+header{gap:16px}.header-actions{display:flex;align-items:center;gap:14px}
+.accessibility-toggle{border:1px solid #71839d;background:#17263b;color:#f5f8ff;border-radius:999px;padding:9px 13px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.accessibility-toggle:hover{background:#263b57}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#111;padding:10px 14px;border-radius:8px;font-weight:700}
+.skip-link:focus{top:12px}
+.hero-main,.hero-side,.panel,.card,.project,.cyber-card{background:linear-gradient(145deg,#17243a,#121d2e);border-color:#3a4b64;box-shadow:0 12px 34px #0003}
+.hero-main{padding:42px}.hero-main:after{border-color:#8ba8c022;box-shadow:0 0 0 36px #8ba8c010,0 0 0 76px #8ba8c008}
+.hero h1{letter-spacing:-.035em}.hero h1 span{color:#8eddec}.hero p,.card p,.project-summary{color:#c4cfde}
+.eyebrow,.arch-label{color:#8fe2ef}
+nav{gap:9px}nav a,.filter{background:#17243a;color:#e2eaf5;border-color:#53657d;font-size:13px;padding:9px 14px}
+nav a:hover,.filter:hover,.filter.active{background:#263d58;border-color:#9be5f0;color:#fff}
+.section{margin-top:42px}.heading{margin-bottom:18px}.heading h2{font-size:24px}
+.grid{gap:16px}.card{padding:22px;min-height:180px}.card:hover,.project:hover{transform:translateY(-2px);border-color:#8ba8c0}
+.skill{background:#152238;border-color:#43556e;padding:19px}.skill span{color:#c0ccdc}
+.tag,.pill{color:#e0e9f5;border-color:#526781;background:#1c2c43}
+.node{background:#111d30;border-color:#536984}.node span,.meta-box span{color:#bdcadd}
+.meta-box{background:#111d30;border-color:#43556e}.meta-box strong{color:#f1f5fb}
+.callout{background:#172940;border-color:#58718d;color:#d4deeb}.callout strong{color:#fff}
+.timeline{border-left-color:#8298b4}.milestone:before{background:#8eddec;box-shadow:0 0 0 4px #8eddec26}
+.disclaimer,.subtle{color:#b4c2d4}
+.cyber-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cyber-card{border:1px solid var(--line);border-radius:20px;padding:22px}
+.cyber-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cyber-card h3{margin:4px 0 0;font-size:20px}
+.platform-mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#243a55;border:1px solid #8da6c3;color:#fff;font-size:12px;font-weight:900;letter-spacing:.04em}
+.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{padding:14px 12px;border:1px solid #536781;border-radius:13px;background:#101b2c;min-width:0}
+.metric strong{display:block;font-size:clamp(20px,2.4vw,27px);line-height:1.25;color:#fff;overflow-wrap:anywhere}
+.metric span{display:block;color:#c5d1e0;font-size:12px;margin-top:6px;line-height:1.4}
+.cyber-note{margin-top:15px}
+:focus-visible{outline:3px solid #ffd36e!important;outline-offset:3px!important}
+button:focus-visible,a:focus-visible{border-radius:8px}
+.high-contrast{--bg:#000;--panel:#080808;--panel2:#111;--line:#fff;--txt:#fff;--muted:#fff;background:#000}
+.high-contrast .hero-main,.high-contrast .hero-side,.high-contrast .panel,.high-contrast .card,.high-contrast .project,.high-contrast .cyber-card,.high-contrast .skill,.high-contrast .node,.high-contrast .meta-box,.high-contrast .metric,.high-contrast .callout{background:#000;border:2px solid #fff;box-shadow:none}
+.high-contrast p,.high-contrast span,.high-contrast .muted,.high-contrast .metric span,.high-contrast .skill span,.high-contrast .disclaimer{color:#fff!important}
+.high-contrast .eyebrow,.high-contrast .arch-label,.high-contrast .hero h1 span{color:#ffeb3b}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:980px){.cyber-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.header-actions{align-items:flex-end;flex-direction:column;gap:8px}.accessibility-toggle{font-size:11px;padding:8px 11px}.hero-main{padding:29px 23px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cyber-card{padding:18px}}
+
 </style>
 </head>
-<body><div class="wrap">
-<header><div class="brand"><div class="mark">⌘</div><span>NICOLAS FLUCHAIRE <span style="color:#7188a9">/ PORTFOLIO IT</span></span></div><div class="top">Systèmes · Réseaux · Développement · Sécurité</div></header>
-<section class="hero">
+<body><a class="skip-link" href="#contenu">Aller au contenu</a><div class="wrap">
+<header><div class="brand"><div class="mark" aria-hidden="true">⌘</div><span>NICOLAS FLUCHAIRE <span style="color:#7188a9">/ PORTFOLIO IT</span></span></div><div class="header-actions"><div class="top">Systèmes · Réseaux · Développement · Sécurité</div><button class="accessibility-toggle" id="contrastToggle" type="button" aria-pressed="false" aria-label="Activer le contraste renforcé">Contraste renforcé</button></div></header>
+<main id="contenu"><section class="hero">
 <div class="hero-main"><div class="eyebrow">Portfolio professionnel · Nicolas Fluchaire</div><h1>Concevoir, sécuriser<br>et <span>faire évoluer</span><br>les systèmes informatiques.</h1><p>Compétences en administration systèmes et réseaux, architecture d'infrastructures, développement applicatif, automatisation et cybersécurité. Une sélection de réalisations présentées par domaines et architectures techniques, sans exposer d'informations internes sensibles.</p></div>
 <aside class="hero-side"><div><div class="side-title">Synthèse des domaines</div><div class="stats"><div class="stat"><strong>7</strong><span>domaines de compétences</span></div><div class="stat"><strong>13</strong><span>architectures présentées</span></div><div class="stat"><strong>6</strong><span>familles de langages / outils</span></div><div class="stat"><strong>On-prem</strong><span>environnements maîtrisés</span></div></div></div><div class="note">Présentation orientée recrutement · projets anonymisés et architectures synthétiques</div></aside>
 </section>
-<nav><a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#projets">Projets & architectures</a><a href="#stack">Environnement technique</a><a href="#demarche">Méthode</a><a href="#parcours">Axes d'expérience</a></nav>
+<nav><a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#cyber">Cybersécurité pratique</a><a href="#projets">Projets & architectures</a><a href="#stack">Environnement technique</a><a href="#demarche">Méthode</a><a href="#parcours">Axes d'expérience</a></nav>
 
 
 <section class="section" id="profil"><div class="heading"><div><h2>Profil professionnel</h2><p>Expérience, positionnement et socle de compétences.</p></div></div>
 <div class="grid">
 <div class="card"><div class="card-top"><div class="ico">👨‍💻</div><span class="pill">Expérience</span></div><h3>25 ans dans l’informatique</h3><p>Parcours orienté exploitation, administration, maintien en condition opérationnelle, évolution des infrastructures et résolution d’incidents.</p><div class="tags"><span class="tag">Systèmes</span><span class="tag">Réseaux</span><span class="tag">Support technique</span><span class="tag">Projets IT</span></div></div>
 <div class="card"><div class="card-top"><div class="ico">🏢</div><span class="pill">Environnement professionnel</span></div><h3>Technicien supérieur hospitalier</h3><p>Expérience en environnement informatique hospitalier, avec des enjeux de disponibilité, continuité de service, sécurité et interopérabilité.</p><div class="tags"><span class="tag">SI hospitalier</span><span class="tag">Production</span><span class="tag">Multi-sites</span><span class="tag">MCO</span></div></div>
-<div class="card"><div class="card-top"><div class="ico">🎓</div><span class="pill">Formation</span></div><h3>Formation technique Bac+2</h3><p>BTS (Bac+2). Approfondissement continu des compétences par la pratique, la réalisation d’outils, les laboratoires techniques et la veille.</p><div class="tags"><span class="tag">BTS</span><span class="tag">Autoformation</span><span class="tag">Veille technique</span></div></div>
-<div class="card"><div class="card-top"><div class="ico">🛡️</div><span class="pill">Cybersécurité</span></div><h3>Certification HS2 – Pentest</h3><p>Compétences en sécurité offensive et analyse technique, complétées par des exercices pratiques de pentest, d’investigation et d’analyse réseau.</p><div class="tags"><span class="tag">Pentest</span><span class="tag">Forensic</span><span class="tag">Analyse réseau</span></div></div>
+<div class="card"><div class="card-top"><div class="ico">🎓</div><span class="pill">Formation</span></div><h3>Formation & apprentissage continu</h3><p>Parcours informatique complété par une formation de technicien supérieur en support informatique à l’AFPA et une formation informatique initiale au ministère de la Défense.</p><div class="tags"><span class="tag">Bac+2</span><span class="tag">AFPA · 2010–2011</span><span class="tag">Ministère de la Défense</span></div></div>
+<div class="card"><div class="card-top"><div class="ico">🛡️</div><span class="pill">Cybersécurité</span></div><h3>Certification HS2 – Pentest</h3><p>Certification délivrée par HS2 (Hervé Schauer), complétée par une pratique personnelle de la cybersécurité en laboratoire et sur des plateformes de challenges.</p><div class="tags"><span class="tag">Pentest</span><span class="tag">HS2 · Hervé Schauer</span><span class="tag">Pratique technique</span></div></div>
 </div>
 <div class="callout" style="margin-top:14px"><strong>Positionnement :</strong> profil polyvalent systèmes et réseaux, capable de prendre en charge l’exploitation d’environnements hétérogènes, d’automatiser les opérations récurrentes, de développer des outils adaptés aux besoins du terrain et de contribuer à la sécurisation des infrastructures.</div>
 </section>
@@ -72,6 +117,15 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display
 <p class="disclaimer">Niveaux de pratique déclarés : Python intermédiaire ; C# débutant. Les autres technologies sont à présenter selon les tâches effectivement réalisées et le niveau démontrable en entretien. La liste reflète les environnements et travaux évoqués, pas une revendication de niveau expert sur chaque produit.</p>
 </div>
 
+</section>
+
+
+<section class="section" id="cyber"><div class="heading"><div><h2>Cybersécurité en pratique</h2><p>Repères issus des profils de plateformes CTF · statistiques affichées, sans pseudonymes.</p></div><span class="subtle">Pratique personnelle</span></div>
+<div class="cyber-grid">
+<article class="cyber-card"><div class="cyber-card-head"><div><span class="eyebrow">Plateforme CTF</span><h3>TryHackMe</h3></div><span class="platform-mark" aria-hidden="true">THM</span></div><div class="metric-grid"><div class="metric"><strong>44</strong><span>Score de capacité</span></div><div class="metric"><strong>Bronze</strong><span>Meilleure ligue</span></div><div class="metric"><strong>Top 6 %</strong><span>Classement affiché</span></div><div class="metric"><strong>7</strong><span>Série maximale</span></div></div></article>
+<article class="cyber-card"><div class="cyber-card-head"><div><span class="eyebrow">Plateforme de challenges</span><h3>Root-Me</h3></div><span class="platform-mark" aria-hidden="true">RM</span></div><div class="metric-grid"><div class="metric"><strong>28 772</strong><span>Classement affiché</span></div><div class="metric"><strong>610</strong><span>Points</span></div><div class="metric"><strong>49</strong><span>Challenges validés</span></div><div class="metric"><strong>0</strong><span>Commissions</span></div></div></article>
+</div>
+<div class="callout cyber-note"><strong>Approche :</strong> apprentissage par la pratique, résolution de challenges techniques, analyse de protocoles et exercices en environnements dédiés. Ces indicateurs décrivent une activité sur des plateformes d’entraînement ; ils ne constituent pas des certifications professionnelles.</div>
 </section>
 
 <section class="section" id="projets"><div class="heading"><div><h2>Projets & architectures techniques</h2><p>Les intitulés décrivent la fonction des réalisations ; les schémas montrent les grands composants et flux.</p></div><span class="subtle">13 fiches · niveau de détail non confidentiel</span></div>
@@ -134,9 +188,11 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display
 <div class="milestone"><strong>Développement et intégration</strong><p>Applications web et outils internes, API, bases de données, automatisation et intégration de services.</p></div>
 <div class="milestone"><strong>Laboratoires et innovation technique</strong><p>Environnements isolés, IA locale, recherche documentaire, pentest et forensic.</p></div>
 </div></div></section>
+</main>
 <section class="section"><div class="callout"><strong>Positionnement professionnel</strong><br>Profil informatique polyvalent orienté systèmes, réseaux et développement, avec une pratique concrète de l'intégration, de l'automatisation, de la supervision et de la sécurité. Capacité à intervenir sur des environnements hétérogènes, à diagnostiquer des incidents complexes et à faire évoluer des solutions techniques.</div></section>
 <footer><span>NICOLAS FLUCHAIRE · PORTFOLIO PROFESSIONNEL IT</span><span>Version anonymisée · page autonome · aucune donnée personnelle intégrée</span></footer>
 </div>
 <script>
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");const c=b.dataset.cat;document.querySelectorAll(".project").forEach(p=>p.style.display=(c==="Tous"||p.dataset.cat===c)?"block":"none")}));
+document.querySelectorAll(".filter").forEach(b=>{b.setAttribute("aria-pressed",b.classList.contains("active")?"true":"false");b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false")});b.classList.add("active");b.setAttribute("aria-pressed","true");const c=b.dataset.cat;document.querySelectorAll(".project").forEach(p=>p.hidden=!(c==="Tous"||p.dataset.cat===c))})});
+const contrastToggle=document.getElementById("contrastToggle");contrastToggle.addEventListener("click",()=>{const enabled=document.body.classList.toggle("high-contrast");contrastToggle.setAttribute("aria-pressed",String(enabled));contrastToggle.textContent=enabled?"Contraste standard":"Contraste renforcé";contrastToggle.setAttribute("aria-label",enabled?"Revenir au contraste standard":"Activer le contraste renforcé")});
 </script></body></html>
