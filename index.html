@@ -228,6 +228,25 @@ header,main#contenu,footer{width:100%;max-width:100%;box-sizing:border-box}
 @media(max-width:700px){
   .wrap{width:calc(100% - 24px)!important;padding:18px 12px 44px!important}
 }
+
+/* Largeur de lecture équilibrée : contenu à 86 % de l'écran */
+.wrap{
+  display:block!important;
+  width:86vw!important;
+  max-width:1600px!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding:28px clamp(18px,2vw,32px) 70px!important;
+  box-sizing:border-box!important;
+}
+header,main#contenu,footer{width:100%;max-width:100%;box-sizing:border-box}
+@media(max-width:900px){
+  .wrap{width:94vw!important;padding:20px 14px 48px!important}
+}
+@media(max-width:600px){
+  .wrap{width:100%!important;padding:14px 12px 40px!important}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#contenu">Aller au contenu</a><div class="wrap">
