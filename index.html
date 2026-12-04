@@ -213,6 +213,21 @@ header,main#contenu,footer{width:100%;max-width:none}
 @media(max-width:800px){.wrap{padding-left:16px!important;padding-right:16px!important}.hero{grid-template-columns:1fr}.cert-grid,.cyber-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.wrap{padding:14px 12px 40px!important}.grid,.skill-grid,.cert-grid,.project-list,.project-meta{grid-template-columns:1fr}.zoom-overlay{padding:8px}.zoom-dialog{width:100%;max-height:96vh;padding:20px;border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.card,.project,.cert-domain,.cert-card,.cyber-card{transition:none}}
+
+/* Largeur de lecture recentrée : marges latérales équilibrées */
+.wrap{
+  display:block;
+  width:calc(100% - 48px)!important;
+  max-width:1440px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding:28px clamp(20px,2.2vw,34px) 70px!important;
+  box-sizing:border-box;
+}
+header,main#contenu,footer{width:100%;max-width:100%;box-sizing:border-box}
+@media(max-width:700px){
+  .wrap{width:calc(100% - 24px)!important;padding:18px 12px 44px!important}
+}
 </style>
 </head>
 <body><a class="skip-link" href="#contenu">Aller au contenu</a><div class="wrap">
